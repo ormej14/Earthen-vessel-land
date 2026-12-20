@@ -1,0 +1,596 @@
+:root {
+  --face: #c0c0c0;
+  --face-light: #ffffff;
+  --face-mid: #dfdfdf;
+  --face-dark: #808080;
+  --ink: #000000;
+  --navy: #000080;
+  --panel: #ffffff;
+  --text: #111111;
+  --link: #0000ee;
+  --wrap: 46rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #4aa0e6;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  padding: 4.7rem 0 5.2rem;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 2px dotted #000;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.6rem;
+  top: -4rem;
+  z-index: 40;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 0.7rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.6rem;
+}
+
+.landscape {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.desktop-icons {
+  position: fixed;
+  top: 0.35rem;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding: 0 0.25rem;
+  pointer-events: none;
+}
+
+.desktop-icon {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 4.7rem;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+}
+
+.desktop-icon-art {
+  width: 34px;
+  height: 34px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.desktop-icon-label {
+  margin-top: 0.15rem;
+  padding: 0 0.12rem;
+  color: #ffffff;
+  font-family: "MS Sans Serif", Tahoma, "Segoe UI", sans-serif;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.desktop-icon:hover .desktop-icon-label,
+.desktop-icon:focus-visible .desktop-icon-label,
+.desktop-icon:active .desktop-icon-label {
+  background: #000080;
+  outline: 1px dotted #ffff00;
+  text-shadow: none;
+}
+
+.desktop-icon:focus-visible {
+  outline: none;
+}
+
+.desktop-icon:focus-visible .desktop-icon-art {
+  outline: 1px dotted #ffffff;
+  outline-offset: 2px;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 1.2rem), var(--wrap));
+  margin: 0 auto;
+}
+
+.hero {
+  padding-top: 0.4rem;
+}
+
+.hero-stage {
+  position: relative;
+  height: min(128vw, 36rem);
+  margin: 0 auto 1.1rem;
+}
+
+.wordart {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 3;
+  width: 96vw;
+  height: auto;
+  margin: 0;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wordart-layer {
+  font-family: "Arial Black", "Arial Bold", Impact, Haettenschweiler, "Liberation Sans", sans-serif;
+  font-size: 86px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.wordart-shadow {
+  fill: #000000;
+}
+
+.wordart-depth {
+  fill: #0a1d5e;
+}
+
+.wordart-face {
+  fill: url(#wordart-fill);
+  stroke: #0a1d5e;
+  stroke-width: 2.6px;
+  paint-order: stroke fill;
+}
+
+.vessel-wrap {
+  position: absolute;
+  inset: 1.6rem 0 0;
+  display: grid;
+  place-items: center;
+}
+
+.vessel-canvas,
+.vessel-fallback {
+  width: min(100%, 28rem);
+  height: 100%;
+  max-height: 100%;
+}
+
+.vessel-canvas {
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.vessel-canvas:active {
+  cursor: grabbing;
+}
+
+.vessel-fallback {
+  width: min(70%, 14rem);
+  height: auto;
+}
+
+.win {
+  margin: 0 0 1.35rem;
+  background: var(--face);
+  border-top: 2px solid var(--face-light);
+  border-left: 2px solid var(--face-light);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  box-shadow:
+    inset -1px -1px 0 var(--face-dark),
+    inset 1px 1px 0 var(--face-mid),
+    4px 4px 0 #000000;
+  scroll-margin-top: 4.8rem;
+}
+
+.win-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 1.7rem;
+  margin: 3px;
+  padding: 0.15rem 0.3rem 0.15rem 0.45rem;
+  background: var(--navy);
+  color: #fff;
+}
+
+.win-title-text {
+  font-family: "MS Sans Serif", Tahoma, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.win-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.win-buttons i {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.05rem;
+  background: var(--face);
+  color: #000;
+  border-top: 1px solid #fff;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  font-size: 0.72rem;
+  font-style: normal;
+  line-height: 1;
+}
+
+.win-body {
+  margin: 0 8px 8px;
+  padding: 1.15rem 1.15rem 1.25rem;
+  background: var(--panel);
+  border-top: 2px solid var(--face-dark);
+  border-left: 2px solid var(--face-dark);
+  border-right: 2px solid var(--face-light);
+  border-bottom: 2px solid var(--face-light);
+}
+
+h2,
+h3 {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: #000;
+}
+
+h2 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  line-height: 1.15;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.lede,
+.who-copy p,
+.steps p,
+.faq-item p,
+.why-grid,
+.contact-line,
+.opt-out {
+  margin: 0;
+}
+
+.lede {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--face);
+  color: #000;
+  text-decoration: none;
+  font-family: "MS Sans Serif", Tahoma, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+}
+
+.win-btn:hover,
+.win-btn:focus-visible {
+  background: #d4d4d4;
+  color: #000;
+}
+
+.win-btn:active {
+  border-top-color: #000;
+  border-left-color: #000;
+  border-right-color: #fff;
+  border-bottom-color: #fff;
+  box-shadow: inset 1px 1px 0 #808080;
+}
+
+.inset {
+  background: #efefef;
+  border-top: 2px solid var(--face-dark);
+  border-left: 2px solid var(--face-dark);
+  border-right: 2px solid var(--face-light);
+  border-bottom: 2px solid var(--face-light);
+}
+
+.who-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.photo-frame {
+  margin: 0;
+}
+
+.photo-inset {
+  padding: 0.35rem;
+}
+
+.portrait-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 42%;
+  background: #111;
+}
+
+.photo-frame figcaption {
+  margin-top: 0.3rem;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  font-size: 0.85rem;
+}
+
+.monogram-card {
+  padding: 1.2rem;
+  background: #fff;
+}
+
+.monogram-card span {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.monogram-card p {
+  margin: 0.2rem 0 0;
+}
+
+.who-copy p {
+  margin-bottom: 0.85rem;
+}
+
+.note-box {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+}
+
+.note-box p {
+  margin: 0;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.keycap {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: var(--face);
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  font-weight: 700;
+}
+
+.why-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.why-grid li {
+  padding: 0.8rem 0.9rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.faq-item {
+  padding: 0.8rem 0.9rem;
+}
+
+.faq-item h3 {
+  color: var(--navy);
+}
+
+.contact-name {
+  margin: 0 0 0.6rem;
+}
+
+.contact-phone {
+  margin: 0 0 0.7rem;
+}
+
+.contact-phone a {
+  color: #000;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-line {
+  margin-bottom: 0.45rem;
+}
+
+.mail-box {
+  margin: 0.8rem 0 1rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.opt-out {
+  margin-top: 0.9rem;
+}
+
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: var(--face);
+  border-top: 2px solid #fff;
+  box-shadow: inset 0 1px 0 #dfdfdf;
+}
+
+.taskbar .win-btn {
+  width: 100%;
+}
+
+@media (min-width: 760px) {
+  body {
+    padding-bottom: 2.4rem;
+    font-size: 1.15rem;
+  }
+
+  .win {
+    scroll-margin-top: 4.8rem;
+  }
+
+  .hero-stage {
+    height: 40rem;
+  }
+
+  .vessel-wrap {
+    inset: 5.4rem 0 0;
+  }
+
+  .wordart {
+    top: 0.2rem;
+    width: min(94vw, 52rem);
+  }
+
+  .wordart-layer {
+    font-size: 92px;
+  }
+
+  .who-grid {
+    grid-template-columns: minmax(14rem, 18rem) 1fr;
+    align-items: start;
+    gap: 1.1rem;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .taskbar {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  body {
+    padding-top: 0.55rem;
+  }
+
+  .win {
+    scroll-margin-top: 1.2rem;
+  }
+
+  .desktop-icons {
+    top: 0.85rem;
+    left: 0.7rem;
+    right: auto;
+    width: 5.6rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.85rem;
+    padding: 0;
+  }
+
+  .desktop-icon {
+    width: 5.6rem;
+  }
+
+  .desktop-icon-art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .desktop-icon-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

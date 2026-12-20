@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Earthen Vessel Land">
+  <rect width="64" height="64" fill="#c0c0c0"/>
+  <rect x="4" y="4" width="56" height="56" fill="#000080"/>
+  <path d="M24 18h16l3 6c6 5 9 13 9 22 0 12-7 22-20 26-13-4-20-14-20-26 0-9 3-17 9-22z" fill="#c46238"/>
+  <ellipse cx="32" cy="18" rx="10" ry="3.5" fill="#d4784a"/>
+</svg>
